@@ -145,3 +145,27 @@ Medición ejecutada con 100.000 turnos:
 - Arreglo con `push` y `shift`: 1.038 s.
 
 La diferencia ocurre al desencolar: en la cola enlazada se cambia una referencia y se elimina el nodo en O(1). En el arreglo, `shift()` elimina el índice cero y debe mover o reindexar los demás elementos, por lo que el costo acumulado es O(n).
+
+## MiniReto 6: recepción con urgencias
+
+Cálculo manual:
+
+| Mascota | Llegada | Inicio | Espera |
+|---|---:|---:|---:|
+| Toby | 08:00 | 08:00 | 0 |
+| Luna | 08:10 | 08:20 | 10 |
+| Kira | 08:25 | 08:40 | 15 |
+| Rocky | 09:00 | 09:00 | 0 |
+| Max | 08:05 | 09:20 | 75 |
+| Simón | 08:20 | 09:40 | 80 |
+| Nala | 08:40 | 10:00 | 80 |
+
+Orden manual: Toby, Luna, Kira, Rocky, Max, Simón, Nala.
+
+Promedio de urgencias: (10 + 15 + 0) / 3 = 8.33 minutos.
+
+Promedio de generales: (0 + 75 + 80 + 80) / 4 = 58.75 minutos.
+
+Nota: la traza manual usa el consultorio durante 20 minutos por atención. Cuando quedan urgencias por atender, ninguna general puede pasar adelante.
+
+Comparación: el programa coincide con el cálculo manual. El orden obtenido fue Toby, Luna, Kira, Rocky, Max, Simón y Nala, y los promedios coinciden con los cálculos manuales.
