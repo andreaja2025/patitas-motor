@@ -187,3 +187,14 @@ Secuencia probada:
 | 6 | Rehacer | [agregar A, agregar B] | [eliminar A] | [A, B] |
 | 7 | Agregar C | [agregar A, agregar B, agregar C] | [] | [A, B, C] |
 | 8 | Rehacer vacío | [agregar A, agregar B, agregar C] | [] | [A, B, C] |
+
+## MiniReto 8: tabla de estructuras del motor v0.2
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales |
+|---|---|---|---|
+| `Nodo` | Referencias encadenadas | Representa una atención o elemento de una estructura dinámica | Acceso directo al dato y siguiente: O(1) |
+| `ListaEnlazada` | Secuencial | Historial clínico por mascota | Agregar inicio/final: O(1); buscar/eliminar: O(n) |
+| `Cola` | FIFO | Sala general y cola de urgencias | Encolar/desencolar/ver frente: O(1) |
+| `Pila` | LIFO | Historial de acciones deshechas y rehacer | Apilar/desapilar/ver tope: O(1) |
+| `Recepcion` | Dos FIFO por prioridad | Atiende urgencias antes que consultas generales | Registrar/llamar siguiente: O(1) |
+| `Editor` | Acciones reversibles | Corrige registros agregados o eliminados | Deshacer/rehacer: O(n) si requiere localizar o restaurar |

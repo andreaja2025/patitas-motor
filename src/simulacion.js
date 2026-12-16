@@ -1,5 +1,7 @@
 const Recepcion = require("./Recepcion");
+const Editor = require("./Editor");
 const recepcion = new Recepcion();
+const editor = new Editor();
 
 const llegadas = [
   { mascota: "Toby", tipo: "General", motivo: "Control de vacunas", minutoLlegada: 480 },
@@ -61,6 +63,32 @@ const promedio = (atenciones) =>
 
 console.log(`Promedio urgencias: ${promedio(urgencias).toFixed(2)} minutos`);
 console.log(`Promedio generales: ${promedio(generales).toFixed(2)} minutos`);
+
+for (const atencion of atendidos) {
+  if (atencion.mascota !== "Luna") {
+    editor.agregar(atencion.mascota, atencion);
+  }
+}
+
+const luna = atendidos.find((atencion) => atencion.mascota === "Luna");
+editor.agregar("Mía", luna);
+if (!editor.deshacer()) {
+  throw new Error("No fue posible deshacer el registro equivocado.");
+}
+editor.agregar("Luna", luna);
+
+console.log("\nHistorial actualizado:");
+for (const mascota of ["Toby", "Luna", "Kira", "Rocky", "Max", "Simón", "Nala"]) {
+  const historial = editor.registro.obtenerHistorial(mascota);
+  console.log(
+    `${mascota}: ${historial ? historial.obtenerTamanio() : 0} atención(es) registrada(s)`
+  );
+}
+
+const mia = editor.registro.obtenerHistorial("Mía");
+if (mia !== null && mia.obtenerTamanio() !== 0) {
+  throw new Error("La atención equivocada sigue registrada en Mía.");
+}
 
 if (recepcion.llamarSiguiente() === null) {
   console.log("La sala está vacía. No hay consulta para llamar.");
