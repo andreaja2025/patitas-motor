@@ -107,3 +107,41 @@ Eliminar la cola requiere recorrer desde la cabeza para conservar una referencia
 | Acceder a la atención número k | O(k) desde la cabeza | O(1) por índice |
 | Buscar | O(n) | O(n) |
 | Eliminar la primera | O(1) | O(n), desplaza los elementos |
+
+# Bitácora - Sesión 8
+
+## MiniReto 5: cola FIFO
+
+Después de encolar Lola, Toby y Mía:
+
+```text
+frente -> [Lola] -> [Toby] -> [Mía] -> null
+                            ^
+                          final
+```
+
+Después de desencolar Lola:
+
+```text
+frente -> [Toby] -> [Mía] -> null
+                        ^
+                      final
+```
+
+Al desencolar la cola vacía, `frente` y `final` siguen siendo `null`. La cola también queda válida al quitar el último elemento.
+
+Complejidades:
+
+| Operación | Cola enlazada | Arreglo con push/shift |
+|---|---:|---:|
+| Encolar / push | O(1) | O(1) amortizado |
+| Desencolar / shift | O(1) | O(n), desplaza todos los elementos |
+| Ver frente / acceso 0 | O(1) | O(1) |
+| Tamaño | O(1) | O(1) |
+
+Medición ejecutada con 100.000 turnos:
+
+- Cola enlazada: 16.456 ms.
+- Arreglo con `push` y `shift`: 1.038 s.
+
+La diferencia ocurre al desencolar: en la cola enlazada se cambia una referencia y se elimina el nodo en O(1). En el arreglo, `shift()` elimina el índice cero y debe mover o reindexar los demás elementos, por lo que el costo acumulado es O(n).
