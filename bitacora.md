@@ -198,3 +198,26 @@ Secuencia probada:
 | `Pila` | LIFO | Historial de acciones deshechas y rehacer | Apilar/desapilar/ver tope: O(1) |
 | `Recepcion` | Dos FIFO por prioridad | Atiende urgencias antes que consultas generales | Registrar/llamar siguiente: O(1) |
 | `Editor` | Acciones reversibles | Corrige registros agregados o eliminados | Deshacer/rehacer: O(n) si requiere localizar o restaurar |
+
+# MiniReto 9: catálogo recursivo
+
+Diseño de `contarServicios`:
+
+- Caso base: la categoría no existe, devuelve 0; una categoría sin subcategorías conserva sus propios servicios.
+- Reducción: se pasa a cada subcategoría más pequeña.
+- Combinación: se suma el número de servicios propios con los totales de todas las subcategorías.
+
+Diseño de `profundidad`:
+
+- Caso base: categoría sin subcategorías, devuelve 1.
+- Redución: buscar la profundidad de cada subcategoría.
+- Combinación: tomar el máximo resultado y sumar 1.
+
+Traza de `contarServicios(Cirugías)`:
+
+```text
+contarServicios(Cirugías)
+  contarServicios(Esterilización)
+  contarServicios(Limpieza dental)
+  0 + 2 + 1 = 3
+```
