@@ -221,3 +221,21 @@ contarServicios(Cirugías)
   contarServicios(Limpieza dental)
   0 + 2 + 1 = 3
 ```
+
+## MiniReto 10: búsquedas, rutas y paquetes
+
+El caso base de `buscarServicio` es encontrar un servicio propio o agotar todas las subcategorías. El caso base de `rutaDeServicio` agrega el nombre encontrado al arreglo que se construye al regresar.
+
+Error común: aplicar el 10 % dentro de cada llamada daría resultados incorrectos. Por ejemplo, en Cirugías:
+
+```text
+Descuento repetido por rama: (280000 + 350000) * 0.9 + 150000 * 0.9
+  = 567000 + 135000 = 702000
+```
+
+Parecería coincidir, pero si se aplica la multiplicación a cada nivel se vuelve a descontar la suma ya combinada. El cálculo correcto separa:
+
+```text
+Suma recursiva: 280000 + 350000 + 150000 = 780000
+Descuento único: 780000 * 0.9 = 702000
+```
