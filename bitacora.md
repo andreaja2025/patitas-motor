@@ -61,3 +61,39 @@ Complejidades:
 - `aArreglo()`: O(n).
 - `estaVacia()`: O(1).
 - `obtenerTamanio()`: O(1).
+
+## MiniReto 3: búsqueda, inserción y eliminación
+
+### Eliminar la cabeza
+
+```text
+antes: cabeza -> [A] -> [B] -> [C] -> null
+             ^
+después: cabeza -> [B] -> [C] -> null
+```
+
+### Eliminar un nodo intermedio
+
+```text
+antes: [A] -> [B] -> [C] -> [D] -> null
+                  ^
+después: [A] -> [B] -> [D] -> null
+```
+
+### Eliminar la cola
+
+```text
+antes: [A] -> [B] -> [C] -> null
+                       ^
+después: [A] -> [B] -> null
+                     ^
+                  nueva cola
+```
+
+Complejidades:
+
+- `buscar(condicion)`: O(n).
+- `insertarDespuesDe(condicion, dato)`: O(n), porque primero debe encontrar el nodo.
+- `eliminar(condicion)`: O(n).
+
+Eliminar la cola requiere recorrer desde la cabeza para conservar una referencia al nodo anterior. En una lista simplemente enlazada no existe un enlace hacia atrás ni una referencia directa al penúltimo nodo; al llegar a la cola se cambia `anterior.siguiente` a `null` y se actualiza `cola`.
