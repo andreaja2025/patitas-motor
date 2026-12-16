@@ -198,3 +198,87 @@ Secuencia probada:
 | `Pila` | LIFO | Historial de acciones deshechas y rehacer | Apilar/desapilar/ver tope: O(1) |
 | `Recepcion` | Dos FIFO por prioridad | Atiende urgencias antes que consultas generales | Registrar/llamar siguiente: O(1) |
 | `Editor` | Acciones reversibles | Corrige registros agregados o eliminados | Deshacer/rehacer: O(n) si requiere localizar o restaurar |
+
+# MiniReto 9: catálogo recursivo
+
+Diseño de `contarServicios`:
+
+- Caso base: la categoría no existe, devuelve 0; una categoría sin subcategorías conserva sus propios servicios.
+- Reducción: se pasa a cada subcategoría más pequeña.
+- Combinación: se suma el número de servicios propios con los totales de todas las subcategorías.
+
+Diseño de `profundidad`:
+
+- Caso base: categoría sin subcategorías, devuelve 1.
+- Redución: buscar la profundidad de cada subcategoría.
+- Combinación: tomar el máximo resultado y sumar 1.
+
+Traza de `contarServicios(Cirugías)`:
+
+```text
+contarServicios(Cirugías)
+  contarServicios(Esterilización)
+  contarServicios(Limpieza dental)
+  0 + 2 + 1 = 3
+```
+
+## MiniReto 10: búsquedas, rutas y paquetes
+
+El caso base de `buscarServicio` es encontrar un servicio propio o agotar todas las subcategorías. El caso base de `rutaDeServicio` agrega el nombre encontrado al arreglo que se construye al regresar.
+
+Error común: aplicar el 10 % dentro de cada llamada daría resultados incorrectos. Por ejemplo, en Cirugías:
+
+```text
+Descuento repetido por rama: (280000 + 350000) * 0.9 + 150000 * 0.9
+  = 567000 + 135000 = 702000
+```
+
+Parecería coincidir, pero si se aplica la multiplicación a cada nivel se vuelve a descontar la suma ya combinada. El cálculo correcto separa:
+
+```text
+Suma recursiva: 280000 + 350000 + 150000 = 780000
+Descuento único: 780000 * 0.9 = 702000
+```
+
+## MiniReto 11: lista enlazada recursiva
+
+Todas las operaciones recursivas usan `nodo === null` como caso base. `imprimirAlReves` llama primero a la cola y solo después imprime el nodo actual, por lo que la pila de llamadas conserva los nodos en memoria y actúa como una pila implícita.
+
+Con una lista de 100.000 nodos, `tamanioRecursivo()` produjo `RangeError: Maximum call stack size exceeded`. La llamada no termina en el nivel más profundo antes de acumular marcos en la pila, por lo que se agota la memoria reservada a las llamadas.
+
+Comparación:
+
+| Operación | Iterativa tiempo | Iterativa memoria | Recursiva tiempo | Recursiva memoria |
+|---|---:|---:|---:|---:|
+| Tamaño | O(n) | O(1) | O(n) | O(n) |
+| Costo total | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) con arreglo/pila | O(n) si usa arreglo | O(n) | O(n) |
+
+Se mantiene la versión iterativa como oficial para tamaño, costo y búsqueda porque evita depender de la profundidad de la pila. `imprimirAlReves` puede usar recursión como ejercicio didáctico, pero en el motor oficial se puede usar el recorrido iterativo si se necesita estabilidad.
+
+# MiniReto 12: lanzamiento de Patitas v1.0
+
+Resumen de los 12 MiniRetos:
+
+1. `Nodo` representó una atención clínica y permitió recorrer una cadena manualmente.
+2. `ListaEnlazada` encapsuló cabeza, cola y tamaño con inserción constante.
+3. Se agregaron búsqueda, inserción intermedia y eliminación con casos borde.
+4. `RegistroClinico` integró historiales por mascota y produjo el reporte v0.1.
+5. `Cola` implementó FIFO con cabeza y final en tiempo constante.
+6. `Recepcion` atendió urgencias primero y calculó esperas por eventos.
+7. `Pila` y `Editor` permitieron deshacer y rehacer acciones reversibles.
+8. La simulación integrada publicó la recepción v0.2.
+9. El catálogo recursivo contó, mostró y midió jerarquías.
+10. Las búsquedas recursivas devolvieron rutas y calcularon paquetes.
+11. La lista ganó operaciones recursivas que se compararon con las iterativas.
+12. El motor se organizó por módulos, se agregó `demo.js` y se cerró la documentación.
+
+Elecciones finales:
+
+- Lista enlazada para historiales, porque mantiene inserciones extremas sin reasignar memoria.
+- Cola para sala y recepción, porque la llegada y atención siguen FIFO.
+- Pila para deshacer y rehacer, porque el historial de acciones sigue LIFO.
+- Map en `RegistroClinico`, porque busca directamente por el nombre de la mascota.
+- Recursión para el catálogo, porque su profundidad no está limitada a una cantidad fija de niveles.
+- Versiones iterativas oficiales de la lista, porque son O(n) en tiempo y O(1) en memoria adicional.
