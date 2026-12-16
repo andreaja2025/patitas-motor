@@ -256,3 +256,29 @@ Comparación:
 | Imprimir al revés | O(n) con arreglo/pila | O(n) si usa arreglo | O(n) | O(n) |
 
 Se mantiene la versión iterativa como oficial para tamaño, costo y búsqueda porque evita depender de la profundidad de la pila. `imprimirAlReves` puede usar recursión como ejercicio didáctico, pero en el motor oficial se puede usar el recorrido iterativo si se necesita estabilidad.
+
+# MiniReto 12: lanzamiento de Patitas v1.0
+
+Resumen de los 12 MiniRetos:
+
+1. `Nodo` representó una atención clínica y permitió recorrer una cadena manualmente.
+2. `ListaEnlazada` encapsuló cabeza, cola y tamaño con inserción constante.
+3. Se agregaron búsqueda, inserción intermedia y eliminación con casos borde.
+4. `RegistroClinico` integró historiales por mascota y produjo el reporte v0.1.
+5. `Cola` implementó FIFO con cabeza y final en tiempo constante.
+6. `Recepcion` atendió urgencias primero y calculó esperas por eventos.
+7. `Pila` y `Editor` permitieron deshacer y rehacer acciones reversibles.
+8. La simulación integrada publicó la recepción v0.2.
+9. El catálogo recursivo contó, mostró y midió jerarquías.
+10. Las búsquedas recursivas devolvieron rutas y calcularon paquetes.
+11. La lista ganó operaciones recursivas que se compararon con las iterativas.
+12. El motor se organizó por módulos, se agregó `demo.js` y se cerró la documentación.
+
+Elecciones finales:
+
+- Lista enlazada para historiales, porque mantiene inserciones extremas sin reasignar memoria.
+- Cola para sala y recepción, porque la llegada y atención siguen FIFO.
+- Pila para deshacer y rehacer, porque el historial de acciones sigue LIFO.
+- Map en `RegistroClinico`, porque busca directamente por el nombre de la mascota.
+- Recursión para el catálogo, porque su profundidad no está limitada a una cantidad fija de niveles.
+- Versiones iterativas oficiales de la lista, porque son O(n) en tiempo y O(1) en memoria adicional.
