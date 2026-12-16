@@ -239,3 +239,20 @@ Parecería coincidir, pero si se aplica la multiplicación a cada nivel se vuelv
 Suma recursiva: 280000 + 350000 + 150000 = 780000
 Descuento único: 780000 * 0.9 = 702000
 ```
+
+## MiniReto 11: lista enlazada recursiva
+
+Todas las operaciones recursivas usan `nodo === null` como caso base. `imprimirAlReves` llama primero a la cola y solo después imprime el nodo actual, por lo que la pila de llamadas conserva los nodos en memoria y actúa como una pila implícita.
+
+Con una lista de 100.000 nodos, `tamanioRecursivo()` produjo `RangeError: Maximum call stack size exceeded`. La llamada no termina en el nivel más profundo antes de acumular marcos en la pila, por lo que se agota la memoria reservada a las llamadas.
+
+Comparación:
+
+| Operación | Iterativa tiempo | Iterativa memoria | Recursiva tiempo | Recursiva memoria |
+|---|---:|---:|---:|---:|
+| Tamaño | O(n) | O(1) | O(n) | O(n) |
+| Costo total | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) con arreglo/pila | O(n) si usa arreglo | O(n) | O(n) |
+
+Se mantiene la versión iterativa como oficial para tamaño, costo y búsqueda porque evita depender de la profundidad de la pila. `imprimirAlReves` puede usar recursión como ejercicio didáctico, pero en el motor oficial se puede usar el recorrido iterativo si se necesita estabilidad.
