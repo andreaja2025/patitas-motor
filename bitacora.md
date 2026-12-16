@@ -97,3 +97,13 @@ Complejidades:
 - `eliminar(condicion)`: O(n).
 
 Eliminar la cola requiere recorrer desde la cabeza para conservar una referencia al nodo anterior. En una lista simplemente enlazada no existe un enlace hacia atrás ni una referencia directa al penúltimo nodo; al llegar a la cola se cambia `anterior.siguiente` a `null` y se actualiza `cola`.
+
+## MiniReto 4: comparación entre lista enlazada y arreglo
+
+| Operación | Lista enlazada | Arreglo |
+|---|---:|---:|
+| Agregar al final | O(1) con referencia a cola | O(1) amortizado; O(n) si reasigna capacidad |
+| Agregar al inicio | O(1) | O(n), desplaza los elementos |
+| Acceder a la atención número k | O(k) desde la cabeza | O(1) por índice |
+| Buscar | O(n) | O(n) |
+| Eliminar la primera | O(1) | O(n), desplaza los elementos |
