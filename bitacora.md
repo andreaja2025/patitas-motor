@@ -107,3 +107,94 @@ Eliminar la cola requiere recorrer desde la cabeza para conservar una referencia
 | Acceder a la atención número k | O(k) desde la cabeza | O(1) por índice |
 | Buscar | O(n) | O(n) |
 | Eliminar la primera | O(1) | O(n), desplaza los elementos |
+
+# Bitácora - Sesión 8
+
+## MiniReto 5: cola FIFO
+
+Después de encolar Lola, Toby y Mía:
+
+```text
+frente -> [Lola] -> [Toby] -> [Mía] -> null
+                            ^
+                          final
+```
+
+Después de desencolar Lola:
+
+```text
+frente -> [Toby] -> [Mía] -> null
+                        ^
+                      final
+```
+
+Al desencolar la cola vacía, `frente` y `final` siguen siendo `null`. La cola también queda válida al quitar el último elemento.
+
+Complejidades:
+
+| Operación | Cola enlazada | Arreglo con push/shift |
+|---|---:|---:|
+| Encolar / push | O(1) | O(1) amortizado |
+| Desencolar / shift | O(1) | O(n), desplaza todos los elementos |
+| Ver frente / acceso 0 | O(1) | O(1) |
+| Tamaño | O(1) | O(1) |
+
+Medición ejecutada con 100.000 turnos:
+
+- Cola enlazada: 16.456 ms.
+- Arreglo con `push` y `shift`: 1.038 s.
+
+La diferencia ocurre al desencolar: en la cola enlazada se cambia una referencia y se elimina el nodo en O(1). En el arreglo, `shift()` elimina el índice cero y debe mover o reindexar los demás elementos, por lo que el costo acumulado es O(n).
+
+## MiniReto 6: recepción con urgencias
+
+Cálculo manual:
+
+| Mascota | Llegada | Inicio | Espera |
+|---|---:|---:|---:|
+| Toby | 08:00 | 08:00 | 0 |
+| Luna | 08:10 | 08:20 | 10 |
+| Kira | 08:25 | 08:40 | 15 |
+| Rocky | 09:00 | 09:00 | 0 |
+| Max | 08:05 | 09:20 | 75 |
+| Simón | 08:20 | 09:40 | 80 |
+| Nala | 08:40 | 10:00 | 80 |
+
+Orden manual: Toby, Luna, Kira, Rocky, Max, Simón, Nala.
+
+Promedio de urgencias: (10 + 15 + 0) / 3 = 8.33 minutos.
+
+Promedio de generales: (0 + 75 + 80 + 80) / 4 = 58.75 minutos.
+
+Nota: la traza manual usa el consultorio durante 20 minutos por atención. Cuando quedan urgencias por atender, ninguna general puede pasar adelante.
+
+Comparación: el programa coincide con el cálculo manual. El orden obtenido fue Toby, Luna, Kira, Rocky, Max, Simón y Nala, y los promedios coinciden con los cálculos manuales.
+
+## MiniReto 7: pila LIFO y editor reversible
+
+La pila se implementó con nodos porque reutiliza el modelo del proyecto y permite `apilar` y `desapilar` cambiando únicamente el nodo tope y su referencia al siguiente. Todas las operaciones principales son O(1).
+
+Secuencia probada:
+
+| Paso | Acción | Deshacer | Rehacer | Historial |
+|---|---|---|---|---|
+| Inicial | - | [] | [] | [] |
+| 1 | Agregar A | [agregar A] | [] | [A] |
+| 2 | Agregar B | [agregar A, agregar B] | [] | [A, B] |
+| 3 | Eliminar A | [agregar A, agregar B, eliminar A] | [] | [B] |
+| 4 | Deshacer | [agregar A, agregar B] | [eliminar A] | [A, B] |
+| 5 | Deshacer | [agregar A] | [eliminar A, agregar B] | [A] |
+| 6 | Rehacer | [agregar A, agregar B] | [eliminar A] | [A, B] |
+| 7 | Agregar C | [agregar A, agregar B, agregar C] | [] | [A, B, C] |
+| 8 | Rehacer vacío | [agregar A, agregar B, agregar C] | [] | [A, B, C] |
+
+## MiniReto 8: tabla de estructuras del motor v0.2
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales |
+|---|---|---|---|
+| `Nodo` | Referencias encadenadas | Representa una atención o elemento de una estructura dinámica | Acceso directo al dato y siguiente: O(1) |
+| `ListaEnlazada` | Secuencial | Historial clínico por mascota | Agregar inicio/final: O(1); buscar/eliminar: O(n) |
+| `Cola` | FIFO | Sala general y cola de urgencias | Encolar/desencolar/ver frente: O(1) |
+| `Pila` | LIFO | Historial de acciones deshechas y rehacer | Apilar/desapilar/ver tope: O(1) |
+| `Recepcion` | Dos FIFO por prioridad | Atiende urgencias antes que consultas generales | Registrar/llamar siguiente: O(1) |
+| `Editor` | Acciones reversibles | Corrige registros agregados o eliminados | Deshacer/rehacer: O(n) si requiere localizar o restaurar |

@@ -24,3 +24,22 @@ node src/reporte.js
 ```
 
 El repositorio público contiene el trabajo de los cuatro MiniRetos de la sesión de listas enlazadas.
+
+## Patitas Motor v0.2
+
+Versión de recepción que incluye colas FIFO, urgencias con prioridad y deshacer/rehacer con pilas.
+
+### Nuevas estructuras
+
+- `src/Cola.js`: sala de espera basada en nodos.
+- `src/Recepcion.js`: separa urgencias y consultas generales.
+- `src/Pila.js`: pila LIFO para acciones reversibles.
+- `src/Editor.js`: integra deshacer y rehacer con los historiales.
+
+### Ejecutar
+
+```bash
+node pruebas/cola.js
+node pruebas/editor.js
+node src/simulacion.js
+```
