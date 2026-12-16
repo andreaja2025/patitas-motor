@@ -169,3 +169,21 @@ Promedio de generales: (0 + 75 + 80 + 80) / 4 = 58.75 minutos.
 Nota: la traza manual usa el consultorio durante 20 minutos por atención. Cuando quedan urgencias por atender, ninguna general puede pasar adelante.
 
 Comparación: el programa coincide con el cálculo manual. El orden obtenido fue Toby, Luna, Kira, Rocky, Max, Simón y Nala, y los promedios coinciden con los cálculos manuales.
+
+## MiniReto 7: pila LIFO y editor reversible
+
+La pila se implementó con nodos porque reutiliza el modelo del proyecto y permite `apilar` y `desapilar` cambiando únicamente el nodo tope y su referencia al siguiente. Todas las operaciones principales son O(1).
+
+Secuencia probada:
+
+| Paso | Acción | Deshacer | Rehacer | Historial |
+|---|---|---|---|---|
+| Inicial | - | [] | [] | [] |
+| 1 | Agregar A | [agregar A] | [] | [A] |
+| 2 | Agregar B | [agregar A, agregar B] | [] | [A, B] |
+| 3 | Eliminar A | [agregar A, agregar B, eliminar A] | [] | [B] |
+| 4 | Deshacer | [agregar A, agregar B] | [eliminar A] | [A, B] |
+| 5 | Deshacer | [agregar A] | [eliminar A, agregar B] | [A] |
+| 6 | Rehacer | [agregar A, agregar B] | [eliminar A] | [A, B] |
+| 7 | Agregar C | [agregar A, agregar B, agregar C] | [] | [A, B, C] |
+| 8 | Rehacer vacío | [agregar A, agregar B, agregar C] | [] | [A, B, C] |
